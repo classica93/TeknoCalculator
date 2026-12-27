@@ -22,46 +22,23 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pyinstaller Pillow
-      
-      - name: Convert SVG to ICO (if exists)
+       
+      - name: Copy or create ICO file
         run: |
-          # Use Python script to convert SVG to ICO with proper PowerShell syntax
-          $svgPath = "resources/icon.svg"
-          $icoPath = "resources/icon.ico"
+          # Use existing icon.ico if present, otherwise create default green one
+          $iconPath = "resources/icon.ico"
           
-          if (Test-Path $svgPath) {
-            Write-Host "Converting SVG to ICO..."
-            
-            # Write a conversion script to avoid inline -c issues
-            $scriptContent = @'
-from PIL import Image
-img = Image.open('$svgPath')
-img.save('$icoPath', 'ICO', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-print("Icon conversion successful")
-'@
-            
-            # Write script to file and execute with proper PowerShell invocation
-            $scriptPath = "temp_convert.py"
-            $scriptContent | Out-File -FilePath $scriptPath -Encoding utf8
-            
-            & python $scriptPath
-            Remove-Item $scriptPath
-            
-            if (Test-Path $icoPath) {
-              Write-Host "ICO file created: $icoPath" -ForegroundColor Green
-            } else {
-              Write-Host "ICO file creation failed, creating default icon" -ForegroundColor Yellow
-              # Create a simple default green icon
-              & python -c "from PIL import Image; img = Image.new('RGB', (64, 64), color=(0, 128, 0)); img.save('$icoPath', 'ICO', sizes=[(32, 32), (64, 64)])"
-            }
+          if (Test-Path $iconPath) {
+            Write-Host "Using existing ICO: $iconPath" -ForegroundColor Green
           } else {
-            Write-Host "No SVG icon found, creating default icon" -ForegroundColor Yellow
-            & python -c "from PIL import Image; img = Image.new('RGB', (64, 64), color=(0, 128, 0)); img.save('$icoPath', 'ICO', sizes=[(32, 32), (64, 64)])"
+            Write-Host "No ICO found, creating default green icon" -ForegroundColor Yellow
+            # Create a simple default green icon using Pillow
+            & python -c "from PIL import Image; img = Image.new('RGB', (64, 64), color=(0, 128, 0)); img.save('resources/icon.ico', 'ICO', sizes=[(32, 32), (64, 64)])"
           }
 
       - name: Build EXE
         run: |
-          # Determine which icon file to use
+          # Determine icon argument for PyInstaller
           $iconArg = ""
           
           if (Test-Path "resources/icon.ico") {
