@@ -45,7 +45,10 @@ class TeknoCalculator:
                                    bg="#1a1a1a", fg="#ffffff", anchor=E)
         self.display_label.pack(fill=X, pady=(0, 5))
         
-        # Button grid - calculator buttons
+        # Button grid frame - uses grid() for calculator buttons
+        button_grid_frame = Frame(main_frame, bg="#2d2d2d")
+        button_grid_frame.pack(fill=BOTH, expand=YES)
+        
         button_layout = [
             ("C", 0, 0), (",", 0, 1), ("%", 0, 2), ("/", 0, 3),
             ("7", 1, 0), ("8", 1, 1), ("9", 1, 2), ("×", 1, 3),
@@ -56,7 +59,7 @@ class TeknoCalculator:
         ]
         
         for text, row, col in button_layout:
-            btn = Button(main_frame, text=text, width=4, height=2, font=("Segoe UI", 16),
+            btn = Button(button_grid_frame, text=text, width=4, height=2, font=("Segoe UI", 16),
                         bg="#2d2d2d", fg="#ffffff", border="0", relief=RAISED, cursor="hand2",
                         activebackground="#3d3d3d", command=lambda t=text: self._on_button(t))
             btn.grid(row=row, column=col, padx=3, pady=3, sticky=NSEW)
