@@ -23,12 +23,42 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyinstaller
       
+      - name: Convert SVG icon to ICO (if exists)
+        run: |
+          # Check if SVG icon exists and convert to ICO for Windows
+          $svgPath = "resources/icon.svg"
+          $icoPath = "resources/icon.ico"
+          
+          if (Test-Path $svgPath) {
+            Write-Host "Converting SVG to ICO..."
+            try {
+              # Use Pillow to convert SVG to ICO with default sizes
+              $python -c "from PIL import Image; import os; img = Image.open('$svgPath'); img.save('$icoPath', 'ICO', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])"
+              Write-Host "Icon converted successfully to $icoPath"
+            } catch {
+              Write-Host "SVG conversion failed, continuing without custom icon..." -ForegroundColor Yellow
+              # Create a default Windows ICO if conversion fails
+              $defaultIcoPath = "resources/icon-default.ico"
+              $python -c "from PIL import Image; Image.new('RGB', (64, 64), color=(0, 128, 0)).save('$defaultIcoPath', 'ICO', sizes=[(32, 32), (64, 64)])"
+            }
+          } else {
+            Write-Host "No SVG icon found, using default approach" -ForegroundColor Yellow
+          }
+
       - name: Build EXE
         run: |
-          pyinstaller --onefile --windowed --name="TeknoCalculator" ^
-            --icon=resources/icon.svg ^
-            --add-data "resources;resources" ^
-            --hidden-spec=.spec hidden_spec.txt ^
+          $iconArg = "--icon=resources/icon.ico"
+          if (-not (Test-Path "resources/icon.ico") -and -not (Test-Path "resources/icon-default.ico")) {
+            Write-Host "No custom icon found, using '--name' only without icon argument" -ForegroundColor Yellow
+            $iconArg = ""
+          } elseif (-not (Test-Path "resources/icon.ico")) {
+            $iconArg = "--icon=resources/icon-default.ico"
+          }
+          
+          # Build command with proper PowerShell line continuation
+          pyinstaller --onefile --windowed --name="TeknoCalculator" `
+            $iconArg `
+            --add-data "resources;resources" `
             src/main.py
       
       - name: Upload EXE artifact
