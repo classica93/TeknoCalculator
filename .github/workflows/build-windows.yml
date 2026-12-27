@@ -56,7 +56,7 @@ print("Icon conversion successful")
             }
           } else {
             Write-Host "No SVG icon found, creating default icon" -ForegroundColor Yellow
-            $python -c "from PIL import Image; img = Image.new('RGB', (64, 64), color=(0, 128, 0)); img.save('$icoPath', 'ICO', sizes=[(32, 32), (64, 64)])"
+            & python -c "from PIL import Image; img = Image.new('RGB', (64, 64), color=(0, 128, 0)); img.save('$icoPath', 'ICO', sizes=[(32, 32), (64, 64)])"
           }
 
       - name: Build EXE
