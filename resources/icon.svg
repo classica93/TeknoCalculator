@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" fill="#1e1e1e"/>
+  <rect x="48" y="48" width="160" height="160" rx="20" fill="#2d2d2d"/>
+  
+  <!-- Calculator display -->
+  <rect x="70" y="50" width="116" height="60" rx="8" fill="#1a1a1a"/>
+  <text x="98" y="85" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">0</text>
+  
+  <!-- Calculator buttons -->
+  <circle cx="96" cy="170" r="16" fill="#e74c3c"/>
+  <text x="96" y="175" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">C</text>
+  
+  <rect x="60" y="200" width="40" height="35" rx="8" fill="#3d3d3d"/>
+  <text x="80" y="220" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">7</text>
+  
+  <rect x="95" y="200" width="40" height="35" rx="8" fill="#3d3d3d"/>
+  <text x="115" y="220" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">8</text>
+  
+  <rect x="130" y="200" width="40" height="35" rx="8" fill="#3d3d3d"/>
+  <text x="150" y="220" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">9</text>
+  
+  <rect x="165" y="200" width="40" height="35" rx="8" fill="#c0392b"/>
+  <text x="185" y="220" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">×</text>
+  
+  <!-- Decorative equals sign -->
+  <rect x="110" y="125" width="36" height="6" rx="3" fill="#3d3d3d"/>
+  <rect x="110" y="138" width="36" height="6" rx="3" fill="#3d3d3d"/>
+  
+  <!-- Tekno text -->
+  <text x="98" y="32" font-family="Arial, sans-serif" font-size="14" fill="#7f8c8d" text-anchor="middle">Tekno</text>
+</svg>

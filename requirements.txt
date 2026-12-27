@@ -1,0 +1,3 @@
+# TeknoCalculator dependencies
+tkinter
+PyInstaller>=5.0
